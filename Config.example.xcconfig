@@ -1,0 +1,11 @@
+// Copy this file to Config.xcconfig and fill in your own values.
+// Config.xcconfig is ignored by git, so your values stay on your Mac.
+
+// The iOS type OAuth client ID from Google Cloud Console.
+GOOGLE_CLIENT_ID = REPLACE_ME.apps.googleusercontent.com
+
+// Your 10-character Apple team ID, from developer.apple.com/account.
+DEVELOPMENT_TEAM = REPLACE_ME
+
+// Any bundle ID you control. Use the same one for the Google client ID.
+APP_BUNDLE_ID = com.example.calendarmeet

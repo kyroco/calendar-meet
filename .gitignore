@@ -1,0 +1,5 @@
+build/
+local/
+CalendarMeet.xcodeproj/
+Config.xcconfig
+.DS_Store

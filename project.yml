@@ -1,0 +1,64 @@
+name: CalendarMeet
+options:
+  deploymentTarget:
+    macOS: "14.0"
+configFiles:
+  Debug: Config.xcconfig
+  Release: Config.xcconfig
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_HARDENED_RUNTIME: YES
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+targets:
+  CalendarMeet:
+    type: application
+    platform: macOS
+    sources: [App, Shared]
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Calendar Meet
+        LSApplicationCategoryType: public.app-category.productivity
+        GoogleClientID: $(GOOGLE_CLIENT_ID)
+        KeychainGroup: $(AppIdentifierPrefix)$(APP_BUNDLE_ID).shared
+    entitlements:
+      path: App/CalendarMeet.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)$(APP_BUNDLE_ID).shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        PRODUCT_NAME: Calendar Meet
+    dependencies:
+      - target: MeetConference
+        embed: true
+  MeetConference:
+    type: app-extension
+    platform: macOS
+    sources: [Extension, Shared]
+    info:
+      path: Extension/Info.plist
+      properties:
+        CFBundleDisplayName: Google Meet
+        GoogleClientID: $(GOOGLE_CLIENT_ID)
+        KeychainGroup: $(AppIdentifierPrefix)$(APP_BUNDLE_ID).shared
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.calendar.virtualconference
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MeetConferenceProvider
+    entitlements:
+      path: Extension/MeetConference.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        keychain-access-groups:
+          - $(AppIdentifierPrefix)$(APP_BUNDLE_ID).shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).conference
